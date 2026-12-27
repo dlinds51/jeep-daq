@@ -1,0 +1,22 @@
+[Unit]
+Description=PiData home with on-demand sensors and video
+After=pidata-dhcp.service
+Wants=pidata-dhcp.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=david
+WorkingDirectory=/home/david/jeep-daq
+ExecStartPre=:/bin/sh -ec 'test "$(nmcli -g GENERAL.CON-UUID dev show wlan0)" = d79aa4c5-b28e-4ca8-b9ff-ecf6727a6a04'
+ExecStart=/home/david/jeep-daq/.jeepvenv/bin/python -u /home/david/jeep-daq/portal.py
+KillSignal=SIGINT
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

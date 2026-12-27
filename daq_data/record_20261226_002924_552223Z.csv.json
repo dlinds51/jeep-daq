@@ -1,0 +1,29 @@
+{
+  "demo": false,
+  "configuration": {
+    "rate": 50.0,
+    "channels": [
+      {
+        "name": "CH1",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "name": "CH2",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "name": "CH3",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "name": "CH4",
+        "gain": 1.0,
+        "offset": 0.0
+      }
+    ]
+  },
+  "started_utc": "2026-12-26T00:29:24.554+00:00"
+}

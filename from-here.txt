@@ -1,0 +1,38 @@
+
+### What's saved
+
+- All Python scripts and web interfaces
+- Permanent Jeep LAN configuration
+- Automatic startup services
+- Sensor recordings and camera performance tests
+- Original ChatGPT transcripts and hardware photographs
+- Our development plans and outstanding tasks
+
+Everything project-related is in ~/jeep-daq/.
+
+### How to resume
+
+When you're ready, open a terminal on the Pi and run:
+
+codex resume 01a2b4be-b489-7012-97f8-9161b10c159b
+
+That will reopen this specific conversation.
+
+Alternatively, start a new Codex session and tell me:
+
+> Read ~/jeep-daq/RESUME.md and README.md and continue developing PiData from where we left off.
+
+### Where we'll pick up
+
+1. Design the 3D-printable camera enclosure for your Bambu Lab P1S.
+2. Configure the EcoFlow temporary power arrangement.
+3. Develop the System Management interface.
+4. Continue expanding our Jeep flight computer.
+
+You can safely close Codex. The hotspot and web dashboard run independently.
+
+If you're powering down the Pi, use:
+
+sudo shutdown -h now
+
+Enjoy your break, David. We've made a lot of progress today!

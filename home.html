@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101619">
+<title>PiData · Jeep home</title>
+<style>
+:root{color-scheme:dark;--bg:#101619;--paper:#192125;--edge:#334045;--white:#f1f5ef;--mute:#a4b5b8;--green:#80e3b4;--amber:#ffc27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:16px/1.45 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:0 28px 30px}
+header,footer,.row,.controls,.logo,.network{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:28px 0;border-bottom:1px solid var(--edge)}
+.logo{font-size:24px;font-weight:750;letter-spacing:-1px;gap:10px}
+.logo svg{width:34px;color:var(--green)}
+.network,.cap,.state,footer{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+.network{gap:9px;color:var(--mute)}
+.network:before{content:"";height:8px;width:8px;background:currentColor;border-radius:50%}
+.online{color:var(--green)}
+.hero{position:relative;overflow:hidden;padding:48px 0 42px}
+.hero svg{position:absolute;right:0;bottom:15%;height:75%;width:48%;z-index:-1}
+.cap{color:var(--amber);letter-spacing:1.6px;margin-bottom:9px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:650;letter-spacing:-.05em;line-height:1.14}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{padding:26px;border-radius:18px;background:var(--paper);border:1px solid var(--edge);display:flex;flex-direction:column;--ink:var(--green)}
+article+article{--ink:#94caff}
+.row svg{color:var(--ink);width:32px;height:32px;stroke-width:1.6}
+.state{color:var(--mute);border:1px solid var(--edge);border-radius:20px;padding:5px 11px}
+.state.on{color:var(--ink);border-color:currentColor}
+h2{font-size:24px;font-weight:620;letter-spacing:-.65px;margin:22px 0 6px}
+p{font-size:15px;color:var(--mute)}
+.detail{margin:13px 0 24px;min-height:2.75em}
+.controls{margin-top:auto;gap:9px}
+button{border:1px solid transparent;border-radius:10px;font:650 15px/1.2 system-ui;min-height:50px;cursor:pointer;padding:10px 12px;color:#0e2021;background:var(--ink);flex:1;display:flex;gap:5px;justify-content:space-between;align-items:center}
+button:first-child:after{content:'→';font-size:21px;font-weight:400}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.stop{flex:0;color:#ffb4a6;border-color:#65443d;background:none}
+[hidden]{display:none!important}
+#message{color:var(--amber);margin:15px 0}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--edge);color:var(--mute);font-weight:400;font-size:11px}
+#note{font-size:14px;margin:19px 0 0}
+@media(max-width:690px){
+main{padding:0 16px 22px}header{padding:16px 0}.logo{font-size:22px}
+.hero{padding:28px 0}.hero svg{bottom:0;height:100%;width:40%}.cap{font-size:10px}
+.grid{grid-template-columns:1fr;gap:13px}article{padding:18px;border-radius:15px}
+.row svg{width:26px;height:26px}h2{margin:10px 0 3px;font-size:22px}
+.detail{margin:6px 0 16px;min-height:0;font-size:14px}
+button{min-height:48px}footer{font-size:10px;letter-spacing:.4px}#note{margin-top:14px}
+}
+@media(max-width:370px){.hero svg{opacity:.36}.network{font-size:10px}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 32"><path d="M1 18h8l6-14 8 24 5-14 3 4h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg>PiData</div>
+<div class="network" id="link">Connecting</div>
+</header>
+<div class="hero">
+<div class="cap">2018 Wrangler JK</div><h1>Jeep controls</h1>
+<svg viewBox="0 0 360 130" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h18v18" fill="none" stroke="#344145" stroke-width=".8"/></pattern></defs>
+<path fill="url(#mesh)" d="M0 0h360v130H0z"/>
+<circle cx="279" cy="53" r="34" fill="#ffc27a"/>
+<g stroke-linejoin="round" stroke-width="2">
+<path d="M16 101l50-32 24 13 36-31 32 20 59-49 53 43 29-14 61 42v37H16" fill="#223838" stroke="#638883"/>
+<path d="M179 54l38-32 32 26-23-10-8 10-8-8-14 12z" fill="#92b4a9"/>
+<path d="M0 119l53-23 29 5 56-20 30 12 40-20 34 5 17-9 29 10 29-13 43 17v47H0" fill="#17282b" stroke="#47716a"/>
+<path d="M0 128l55-6 30-10 29 1 37-6 34 3 53-15 33-2 49-9 40 14v32H0" fill="#101619" stroke="#85c7af"/>
+</g>
+<g transform="translate(82 59) rotate(-5 56 36)" fill="#101619" stroke="#cde4d9" stroke-width="2" stroke-linejoin="round">
+<path d="M0 19h7v15H0zM7 36V4h62l13 16 24 3 3 13h4v6H6z"/>
+<path d="M12 8h18v12H12zM34 8h17v12H34zM55 8h12l10 12H55z" fill="#406460"/>
+<path d="M32 22v16h44V22M52 22v16M36 25h5m16 0h5M5 33h6l6-6h16l6 11M75 38l7-11h15l6 10h6"/>
+<circle cx="24" cy="41" r="10"/><circle cx="90" cy="41" r="10"/>
+<circle cx="24" cy="41" r="4"/><circle cx="90" cy="41" r="4"/>
+</g></svg>
+</div>
+<div class="grid">
+<article id="sensors">
+<div class="row"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round"><rect x="2" y="4" width="28" height="24" rx="5"/><path d="M5 17h5l4-8 5 14 3-6h5"/></svg><span class="state">Checking</span></div>
+<h2>Voltage dashboard</h2>
+<p>4 channels · INA260</p><p class="detail">Checking sensor status…</p>
+<div class="controls"><button disabled>Start sensors &amp; open</button><button hidden class="stop" aria-label="Stop sensors">Stop</button></div>
+</article>
+<article id="video">
+<div class="row"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round"><rect x="2" y="7" width="20" height="18" rx="4"/><path d="M22 13l8-5v16l-8-5z"/><circle cx="8" cy="13" r="1.3" fill="currentColor"/></svg><span class="state">Checking</span></div>
+<h2>Rear camera</h2>
+<p>ESP32-CAM · MJPEG</p><p class="detail">Checking video status…</p>
+<div class="controls"><button disabled>Start video</button><button hidden class="stop" aria-label="Stop video">Stop</button></div>
+</article>
+</div>
+<p id="message" role="alert" hidden></p>
+<p id="note">Returning home keeps active modules running. Use Stop to turn them off for all connected devices.</p>
+<footer><span>PiData · Local network</span><span>192.168.50.1</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+let busy=false, generation=0;
+const paths={sensors:'/dashboard',video:'/video'};
+function message(text){byId('message').textContent=text;byId('message').hidden=!text}
+function paint(s){
+  byId('link').textContent='Jeep LAN';byId('link').classList.add('online');
+  for(const name of Object.keys(paths)){
+    const card=byId(name), on=s[name], sensors=name==='sensors';
+    const badge=card.querySelector('.state'), [open,stop]=card.querySelectorAll('button');
+    let label='Off', detail=sensors?'Start live measurements and open the dashboard.':'Start in HD (1280 × 720) with JPEG quality 15.';
+    if(on && sensors){
+      label=s.recording?'Recording':s.channels===4?'Running':'Check inputs';
+      detail=s.channels+'/4 channels responding · '+s.rate+' Hz requested';
+      if(['armed','capturing'].includes(s.trigger)) detail+=' · Trigger '+s.trigger;
+    }else if(on){
+      label=s.stream==='LIVE'?'Live':s.stream==='STALE'?'Stale':'Waiting';
+      detail=s.stream==='LIVE'?s.fps+' FPS received':s.stream==='SETTING HD'?'Applying HD settings…':s.stream==='RETRYING HD'?'Waiting for the camera to confirm HD settings.':'Waiting for frames from 192.168.50.101.';
+    }
+    badge.textContent=label;badge.classList.toggle('on',on);
+    card.querySelector('.detail').textContent=detail;
+    open.textContent=sensors?(on?'Open dashboard':'Start sensors & open'):(on?'View video':'Start video');
+    stop.hidden=!on;open.disabled=stop.disabled=busy;
+    open.onclick=()=>on?location.assign(paths[name]):change(name,true);
+    stop.onclick=()=>change(name,false);
+  }
+}
+async function change(name, enabled){
+  if(busy) return;
+  busy=true;generation++;message('');
+  document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+    const r=await fetch('/api/modules',{method:'POST',headers:{'Content-Type':'application/json','X-PiData-Request':'1'},body:JSON.stringify({name,enabled}),signal:AbortSignal.timeout(15000)});
+    const s=await r.json();
+    if(!r.ok)throw Error(s.error);
+    if(enabled)location.assign(paths[name]);
+  }catch(e){message(e.message)}
+  finally{busy=false;refresh()}
+}
+async function refresh(){
+  if(busy||document.hidden)return;
+  const seq=++generation;
+  try{
+    const r=await fetch('/api/modules',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if(!r.ok)throw Error();
+    const s=await r.json();if(seq===generation)paint(s);
+  }catch{
+    if(seq!==generation)return;
+    byId('link').textContent='Offline';byId('link').classList.remove('online');
+    document.querySelectorAll('button').forEach(b=>b.disabled=true);
+    document.querySelectorAll('.state').forEach(b=>{b.textContent='Unknown';b.classList.remove('on')});
+    document.querySelectorAll('.detail').forEach(b=>b.textContent='Reconnect to PiData Wi-Fi.');
+  }
+}
+addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);setInterval(refresh,3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+SSH return route to 192.168.0.69 from 192.168.0.67 uses eth0.
+Wired SSH or local console verified. No subnet or DHCP conflict detected.

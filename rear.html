@@ -1,0 +1,61 @@
+<section class="panel" style="margin-bottom:14px">
+  <div class="panel-head">
+    <h2>Rear camera</h2>
+    <span class="badge" id="rearStatus" role="status">Connecting</span>
+  </div>
+  <div style="background:#090c10;border-radius:8px;overflow:hidden;text-align:center">
+    <canvas id="rearFrame" width="320" height="240" aria-label="Rear camera bench video"
+            style="display:block;width:min(100%,480px);height:auto;margin:auto"></canvas>
+  </div>
+  <p class="muted" id="rearInfo">Waiting for video</p>
+  <small class="muted">Bench use only · Frame age starts at Pi reception. Camera delay is unknown.</small>
+</section>
+<script>
+(() => {
+  const frame = document.getElementById('rearFrame'), ctx = frame.getContext('2d');
+  const status = document.getElementById('rearStatus'), info = document.getElementById('rearInfo');
+  let validUntil = 0, tag = '';
+  function blank(reason) {
+    validUntil = 0;
+    ctx.clearRect(0, 0, frame.width, frame.height);
+    status.textContent = reason;
+    status.className = 'badge warn';
+    info.textContent = 'No live video';
+  }
+  setInterval(() => {
+    if (validUntil && performance.now() >= validUntil) blank('Stale');
+  }, 50);
+  document.addEventListener('visibilitychange', () => blank('Paused'));
+  async function refresh() {
+    if (document.hidden) return setTimeout(refresh, 250);
+    const started = performance.now(), controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 1000);
+    let delay = 250;
+    try {
+      const headers = tag ? {'If-None-Match':tag} : {};
+      const r = await fetch('/api/rear.jpg', {cache:'no-store', signal:controller.signal, headers});
+      if (r.status === 304) { delay = 40; return; }
+      if (!r.ok) { blank((await r.json()).status || 'Offline'); return; }
+      const expires = started + 1000 - Number(r.headers.get('X-Age-Ms'));
+      const image = await createImageBitmap(await r.blob());
+      try {
+        if (document.hidden || !(performance.now() < expires)) { blank('Stale'); return; }
+        if (frame.width !== image.width || frame.height !== image.height) {
+          frame.width = image.width;
+          frame.height = image.height;
+        }
+        ctx.drawImage(image, 0, 0);
+      } finally { image.close(); }
+      tag = r.headers.get('ETag');
+      validUntil = expires;
+      status.textContent = 'Live';
+      status.className = 'badge good';
+      info.textContent = frame.width + ' × ' + frame.height + ' · ' + r.headers.get('X-Receive-FPS') +
+        ' FPS received · ' + r.headers.get('X-Reconnects') + ' reconnects · ' + r.headers.get('X-Receive-UTC');
+      delay = Math.max(0, 45 - (performance.now() - started));
+    } catch { blank('Offline'); }
+    finally { clearTimeout(timeout); setTimeout(refresh, delay); }
+  }
+  refresh();
+})();
+</script>

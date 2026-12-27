@@ -1,0 +1,19 @@
+[Unit]
+Description=PiData local DHCP on the Jeep hotspot
+After=NetworkManager.service
+Wants=NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+# Wait for the specific NetworkManager AP. Never offer DHCP on home Wi-Fi.
+ExecStartPre=:/bin/sh -ec 'test "$(nmcli -g GENERAL.CON-UUID dev show wlan0)" = d79aa4c5-b28e-4ca8-b9ff-ecf6727a6a04 && test "$(nmcli -g IP4.ADDRESS dev show wlan0)" = 192.168.50.1/24 && test "$(cat /proc/sys/net/ipv4/conf/all/forwarding)" = 0 && test "$(cat /proc/sys/net/ipv4/conf/wlan0/forwarding)" = 0'
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file= --pid-file= --port=0 --bind-interfaces --interface=wlan0 --except-interface=lo --leasefile-ro --dhcp-range=192.168.50.20,192.168.50.99,255.255.255.0,1h --dhcp-option=3 --dhcp-option=6
+Restart=on-failure
+RestartSec=5
+ProtectHome=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
